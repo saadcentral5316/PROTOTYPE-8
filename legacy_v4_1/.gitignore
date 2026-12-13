@@ -1,0 +1,14 @@
+nexora.db
+nexora.db-shm
+nexora.db-wal
+.nexora-secret
+__pycache__/
+*.py[cod]
+.env
+saas/.env
+*.pem
+*.key
+
+private_files/
+*.sqlite-wal
+*.sqlite-shm

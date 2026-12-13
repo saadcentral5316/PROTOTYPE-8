@@ -1,0 +1,33 @@
+NEXORA STUDIO 4.1 — VALIDATION REPORT
+====================================
+Build: 4.1.0-local
+Date: 2026-12-12
+
+AUTOMATED CHECKS PASSED
+-----------------------
+- Python server compilation.
+- JavaScript syntax checks for admin.html, index.html, portal.html and staff.html.
+- HTTP smoke test: admin sign-in and employee account creation.
+- HTTP smoke test: employee sign-in and employee session identity.
+- Permission test: allowed employee workspace endpoint returns successfully.
+- Permission test: employee without Finance permission receives HTTP 403 for invoices.
+- Account lifecycle test: suspended employee is denied protected API access.
+- AI configuration test: missing provider key returns an explicit HTTP 503 setup error.
+- AI adapter test against a local mock OpenAI-compatible endpoint: request formatting,
+  response parsing and server-side API key handling passed.
+- AI privacy test: prompt payload did not include the employee email or API key;
+  provider context is restricted to aggregate operational metrics.
+- Migration test: a pre-existing lead record remained present after additive schema
+  initialization; employees table and additive CRM columns were created.
+
+NOT TESTED / NOT CLAIMED
+------------------------
+- No live external AI provider call was made; a real provider key/model is required.
+- No live Razorpay, email, WhatsApp, cloud storage or SaaS tenant integration test.
+- No production deployment, penetration test, independent security audit or load test.
+- No project-level/record-level employee scoping; current permissions are module-level.
+- No Windows GUI test on the user's own PC. The package includes a Windows launcher,
+  but final environment compatibility must be confirmed on the target computer.
+
+A passing functional test suite is not a security certification or production approval.
+Use localhost only until production hardening is completed.
